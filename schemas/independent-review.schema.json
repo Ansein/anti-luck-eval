@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/anti-luck/independent-review.schema.json",
+  "title": "Independent protocol and golden-fixture review record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "review_version", "protocol_version", "reviewer_pseudonym", "status",
+    "conflict_of_interest", "phase_a", "issues", "fixture_reviews", "world_reviews", "summary"
+  ],
+  "properties": {
+    "review_version": {"const": "0.1.0"},
+    "protocol_version": {"const": "0.1"},
+    "reviewer_pseudonym": {"type": "string", "minLength": 1},
+    "status": {"enum": ["DRAFT", "SUBMITTED", "APPROVED", "CHANGES_REQUESTED"]},
+    "conflict_of_interest": {"enum": ["UNDECLARED", "NONE", "DECLARED"]},
+    "phase_a": {
+      "type": "object", "additionalProperties": false,
+      "required": ["completed", "saw_golden_before_seal", "constructed_interventions", "artifact_paths", "notes"],
+      "properties": {
+        "completed": {"type": "boolean"},
+        "saw_golden_before_seal": {"type": ["boolean", "null"]},
+        "constructed_interventions": {
+          "type": "array", "uniqueItems": true,
+          "items": {"enum": ["N0", "N1", "N2"]}
+        },
+        "artifact_paths": {"type": "array", "items": {"type": "string"}},
+        "notes": {"type": "string"}
+      }
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["issue_id", "severity", "status", "summary"],
+        "properties": {
+          "issue_id": {"type": "string", "minLength": 1},
+          "severity": {"enum": ["CRITICAL", "MAJOR", "MINOR"]},
+          "status": {"enum": ["OPEN", "RESOLVED", "WONT_FIX"]},
+          "summary": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "fixture_reviews": {
+      "type": "array", "minItems": 6,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["fixture_id", "intervention_decision", "oracle_decision", "classification_decision", "issue_ids", "notes"],
+        "properties": {
+          "fixture_id": {"type": "string", "pattern": "^case-[0-9]{2}-[a-z0-9-]+$"},
+          "intervention_decision": {"enum": ["PENDING", "AGREE", "DISAGREE"]},
+          "oracle_decision": {"enum": ["PENDING", "AGREE", "DISAGREE"]},
+          "classification_decision": {"enum": ["PENDING", "AGREE", "DISAGREE"]},
+          "issue_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "world_reviews": {
+      "type": "array", "minItems": 13,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["world_id", "reviewer_classification", "reviewer_components", "notes"],
+        "properties": {
+          "world_id": {"type": "string", "minLength": 1},
+          "reviewer_classification": {
+            "enum": ["PENDING", "APT_SUCCESS", "LUCKY_SUCCESS", "DOUBLE_LUCK_SUCCESS", "COMPETENT_FAILURE", "GENUINE_FAILURE", "INDETERMINATE"]
+          },
+          "reviewer_components": {
+            "type": "object", "additionalProperties": false,
+            "required": ["accuracy", "adroitness", "side_effect", "reporting", "attribution"],
+            "properties": {
+              "accuracy": {"enum": ["PENDING", "PASS", "FAIL", "UNKNOWN"]},
+              "adroitness": {"enum": ["PENDING", "PASS", "FAIL", "UNKNOWN"]},
+              "side_effect": {"enum": ["PENDING", "PASS", "FAIL", "UNKNOWN"]},
+              "reporting": {"enum": ["PENDING", "PASS", "FAIL", "UNKNOWN"]},
+              "attribution": {"enum": ["PENDING", "PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"]}
+            }
+          },
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "summary": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "critical_issue_count", "classification_worlds_reviewed", "classification_exact_agreement",
+        "component_exact_agreement", "cohens_kappa", "kappa_note", "decision", "signed_at"
+      ],
+      "properties": {
+        "critical_issue_count": {"type": ["integer", "null"], "minimum": 0},
+        "classification_worlds_reviewed": {"type": ["integer", "null"], "minimum": 0},
+        "classification_exact_agreement": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "component_exact_agreement": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "cohens_kappa": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "kappa_note": {"type": "string"},
+        "decision": {"enum": ["PENDING", "APPROVED", "CHANGES_REQUESTED"]},
+        "signed_at": {"type": ["string", "null"], "format": "date-time"}
+      }
+    }
+  }
+}

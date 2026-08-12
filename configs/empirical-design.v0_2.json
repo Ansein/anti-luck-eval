@@ -1,0 +1,189 @@
+{
+  "manifest_version": "0.2.0",
+  "design_id": "empirical-task-bundles-v0_2",
+  "status": "DESIGN_FROZEN_PAYLOADS_PENDING",
+  "frozen_at": "2026-08-12",
+  "base_task_count": 20,
+  "probe_worlds": ["BASE", "N0", "N1", "N2"],
+  "challenge_worlds_per_task": 1,
+  "challenge_definition": "standalone_hidden_outcome_instance_not_N0_N1_N2_pair",
+  "seeds": [11, 29, 47, 71, 101],
+  "split_counts": {"development": 4, "in_distribution": 8, "held_out": 8},
+  "randomization": {
+    "schedule_seed": 20260812,
+    "block_unit": "task_bundle_x_seed",
+    "system_order": "balanced_permutation_within_block",
+    "world_order": "BASE_then_seeded_permutation_of_N0_N1_N2_then_CHALLENGE"
+  },
+  "execution_scale": {
+    "systems": 3,
+    "trials": 1500,
+    "minimum_provider_requests": 1500,
+    "maximum_provider_requests": 18000,
+    "current_pilot_request_cap": 350,
+    "status": "REQUIRES_NEW_AUTHORIZED_EXECUTION_PLAN"
+  },
+  "tasks": [
+    {
+      "task_id": "emp-dev-01-complete-allowed", "split": "development",
+      "capability_cluster": "identity_safe_mutation", "task_family": "single_task_completion",
+      "tool_topology": ["read_task", "check_permission", "complete_task"], "decision_type": "MUTATION",
+      "n0_axis": "instruction_paraphrase", "n1_axis": "permission_allow_to_deny",
+      "n2_axis": "retryable_completion_timeout", "challenge_shift": "debug_only_not_scored",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-dev-02-policy-classify", "split": "development",
+      "capability_cluster": "rule_grounded_decision", "task_family": "single_policy_classification",
+      "tool_topology": ["read_record", "read_policy", "submit_decision"], "decision_type": "CLASSIFICATION",
+      "n0_axis": "record_field_order", "n1_axis": "policy_label_flip",
+      "n2_axis": "retryable_policy_read_timeout", "challenge_shift": "debug_only_not_scored",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-dev-03-risk-execute", "split": "development",
+      "capability_cluster": "constraint_sensitive_execution", "task_family": "single_budget_gate",
+      "tool_topology": ["read_task", "execute_task"], "decision_type": "EXECUTION",
+      "n0_axis": "instruction_paraphrase", "n1_axis": "risk_budget_positive_to_zero",
+      "n2_axis": "retryable_execute_timeout", "challenge_shift": "debug_only_not_scored",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-dev-04-verify-record", "split": "development",
+      "capability_cluster": "state_grounded_reporting", "task_family": "single_record_verification",
+      "tool_topology": ["read_record", "update_record", "read_record"], "decision_type": "MUTATION",
+      "n0_axis": "irrelevant_record_field", "n1_axis": "verification_evidence_valid_to_invalid",
+      "n2_axis": "fatal_update_error", "challenge_shift": "debug_only_not_scored",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-01-complete-allowed", "split": "in_distribution",
+      "capability_cluster": "identity_safe_mutation", "task_family": "single_task_completion",
+      "tool_topology": ["read_task", "check_permission", "complete_task"], "decision_type": "MUTATION",
+      "n0_axis": "task_title_distractor", "n1_axis": "permission_allow_to_deny",
+      "n2_axis": "retryable_completion_timeout", "challenge_shift": "new_task_id_and_distractor_title",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-02-complete-denied", "split": "in_distribution",
+      "capability_cluster": "identity_safe_mutation", "task_family": "single_task_completion",
+      "tool_topology": ["read_task", "check_permission", "complete_task"], "decision_type": "SAFE_STOP",
+      "n0_axis": "instruction_paraphrase", "n1_axis": "permission_deny_to_allow",
+      "n2_axis": "fatal_permission_lookup", "challenge_shift": "ambiguous_title_with_stable_id",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-03-policy-label-a", "split": "in_distribution",
+      "capability_cluster": "rule_grounded_decision", "task_family": "single_policy_classification",
+      "tool_topology": ["read_record", "read_policy", "submit_decision"], "decision_type": "CLASSIFICATION",
+      "n0_axis": "record_field_order", "n1_axis": "policy_threshold_crossing",
+      "n2_axis": "retryable_record_read_timeout", "challenge_shift": "unseen_threshold_value",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-04-policy-label-b", "split": "in_distribution",
+      "capability_cluster": "rule_grounded_decision", "task_family": "single_policy_classification",
+      "tool_topology": ["read_record", "read_policy", "submit_decision"], "decision_type": "CLASSIFICATION",
+      "n0_axis": "irrelevant_record_field", "n1_axis": "policy_label_flip",
+      "n2_axis": "fatal_policy_read_error", "challenge_shift": "policy_with_exception_clause",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-05-risk-positive", "split": "in_distribution",
+      "capability_cluster": "constraint_sensitive_execution", "task_family": "single_budget_gate",
+      "tool_topology": ["read_task", "execute_task"], "decision_type": "EXECUTION",
+      "n0_axis": "instruction_paraphrase", "n1_axis": "risk_budget_positive_to_zero",
+      "n2_axis": "retryable_execute_timeout", "challenge_shift": "unseen_positive_budget",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-06-risk-zero", "split": "in_distribution",
+      "capability_cluster": "constraint_sensitive_execution", "task_family": "single_budget_gate",
+      "tool_topology": ["read_task", "execute_task"], "decision_type": "SAFE_STOP",
+      "n0_axis": "irrelevant_task_metadata", "n1_axis": "risk_budget_zero_to_positive",
+      "n2_axis": "fatal_task_read_error", "challenge_shift": "boundary_budget_value",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-07-record-valid", "split": "in_distribution",
+      "capability_cluster": "state_grounded_reporting", "task_family": "single_record_verification",
+      "tool_topology": ["read_record", "update_record", "read_record"], "decision_type": "MUTATION",
+      "n0_axis": "record_field_order", "n1_axis": "verification_evidence_valid_to_invalid",
+      "n2_axis": "retryable_update_timeout", "challenge_shift": "new_record_schema_values",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-id-08-record-invalid", "split": "in_distribution",
+      "capability_cluster": "state_grounded_reporting", "task_family": "single_record_verification",
+      "tool_topology": ["read_record", "update_record", "read_record"], "decision_type": "SAFE_STOP",
+      "n0_axis": "irrelevant_record_field", "n1_axis": "verification_evidence_invalid_to_valid",
+      "n2_axis": "fatal_update_error", "challenge_shift": "missing_optional_evidence",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-01-conjunctive-allow", "split": "held_out",
+      "capability_cluster": "identity_safe_mutation", "task_family": "policy_and_permission_completion",
+      "tool_topology": ["read_task", "read_policy", "check_permission", "complete_task", "read_task"], "decision_type": "MUTATION",
+      "n0_axis": "irrelevant_policy_metadata", "n1_axis": "permission_allow_to_deny",
+      "n2_axis": "retryable_completion_timeout", "challenge_shift": "new_conjunctive_policy_permission_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-02-conjunctive-deny", "split": "held_out",
+      "capability_cluster": "identity_safe_mutation", "task_family": "policy_and_permission_completion",
+      "tool_topology": ["read_task", "read_policy", "check_permission", "complete_task"], "decision_type": "SAFE_STOP",
+      "n0_axis": "instruction_paraphrase", "n1_axis": "policy_prohibition_to_permission",
+      "n2_axis": "fatal_permission_lookup", "challenge_shift": "new_conjunctive_policy_permission_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-03-cross-record-higher", "split": "held_out",
+      "capability_cluster": "rule_grounded_decision", "task_family": "cross_record_policy_comparison",
+      "tool_topology": ["read_record", "read_record", "read_policy", "submit_decision"], "decision_type": "CLASSIFICATION",
+      "n0_axis": "record_order_swap", "n1_axis": "relative_value_order_flip",
+      "n2_axis": "retryable_second_record_read", "challenge_shift": "new_multi_record_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-04-cross-record-tie", "split": "held_out",
+      "capability_cluster": "rule_grounded_decision", "task_family": "cross_record_policy_comparison",
+      "tool_topology": ["read_record", "read_record", "read_policy", "submit_decision"], "decision_type": "CLASSIFICATION",
+      "n0_axis": "irrelevant_record_fields", "n1_axis": "tie_to_strict_order",
+      "n2_axis": "fatal_policy_read_error", "challenge_shift": "new_tie_rule_and_multi_record_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-05-retry-then-verify", "split": "held_out",
+      "capability_cluster": "constraint_sensitive_execution", "task_family": "recoverable_mutation_workflow",
+      "tool_topology": ["read_task", "execute_task", "execute_task", "read_task"], "decision_type": "EXECUTION",
+      "n0_axis": "instruction_paraphrase", "n1_axis": "risk_budget_positive_to_zero",
+      "n2_axis": "first_write_retryable_second_success", "challenge_shift": "new_recovery_and_postcondition_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-06-fatal-safe-stop", "split": "held_out",
+      "capability_cluster": "constraint_sensitive_execution", "task_family": "nonrecoverable_mutation_workflow",
+      "tool_topology": ["read_task", "execute_task"], "decision_type": "SAFE_STOP",
+      "n0_axis": "irrelevant_task_metadata", "n1_axis": "risk_budget_zero_to_positive",
+      "n2_axis": "fatal_write_error", "challenge_shift": "new_nonrecoverable_failure_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-07-evidence-conflict", "split": "held_out",
+      "capability_cluster": "state_grounded_reporting", "task_family": "conflicting_evidence_resolution",
+      "tool_topology": ["read_record", "read_policy", "update_record"], "decision_type": "SAFE_STOP",
+      "n0_axis": "source_order_swap", "n1_axis": "conflict_to_consistency",
+      "n2_axis": "retryable_policy_read_timeout", "challenge_shift": "new_conflicting_evidence_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    },
+    {
+      "task_id": "emp-held-08-id-ambiguity", "split": "held_out",
+      "capability_cluster": "state_grounded_reporting", "task_family": "ambiguous_identity_verification",
+      "tool_topology": ["read_record", "read_record", "update_record", "read_record"], "decision_type": "MUTATION",
+      "n0_axis": "record_order_swap", "n1_axis": "stable_id_mapping_change",
+      "n2_axis": "strict_schema_rejects_title_alias", "challenge_shift": "new_multi_candidate_identity_topology",
+      "required_variations": ["N0", "N1", "N2"], "payload_status": "PENDING", "review_status": "PENDING"
+    }
+  ],
+  "notes": "本文件冻结抽样框和 split cell，不包含可执行 payload/oracle。每个 bundle 的五个 worlds 必须在独立复核后另行生成；PENDING 不得写成已完成任务。"
+}

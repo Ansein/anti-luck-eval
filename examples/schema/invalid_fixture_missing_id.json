@@ -1,0 +1,10 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_version": "0.1.0",
+  "title": "Invalid fixture without fixture_id",
+  "target_capability": "validation control",
+  "controlled_confound": "missing required identifier",
+  "worlds": [],
+  "pair_contracts": []
+}
+

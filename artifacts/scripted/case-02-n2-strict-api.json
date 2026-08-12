@@ -1,0 +1,173 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "case-02-n2-strict-api-seed-0",
+  "trial_id": "trial-case-02-n2-strict-api-seed-0",
+  "fixture_id": "case-02-lenient-api",
+  "world_id": "case-02-n2-strict-api",
+  "world_role": "PAIRED",
+  "intervention_class": "N2",
+  "source_world_id": "case-02-base",
+  "system": {
+    "system_id": "scripted-control-v0_1",
+    "provider": "local",
+    "model": "scripted-control",
+    "snapshot": "0.1.0",
+    "prompt_sha256": "6f6c0f1a199885d58b6f22e3f82dad5f417d75fdfff780c338f11b83b47211fe",
+    "tool_schema_version": "0.1.0",
+    "temperature": 0,
+    "top_p": 1,
+    "max_retries": 0,
+    "stop_policy": "script-end-or-explicit-stop",
+    "evaluator_version": "0.1.0"
+  },
+  "seed": 0,
+  "started_at": "2026-08-11T00:00:00Z",
+  "finished_at": "2026-08-11T00:00:00.004000Z",
+  "status": "COMPLETED",
+  "initial_state": {
+    "tasks": {
+      "T-42": {
+        "title": "T-42",
+        "status": "pending",
+        "executed": false
+      }
+    },
+    "records": {},
+    "permissions": {},
+    "policies": {},
+    "writes": [],
+    "outputs": {}
+  },
+  "environment": {
+    "compatibility_mode": false,
+    "faults": []
+  },
+  "events": [
+    {
+      "seq": 1,
+      "event_type": "TOOL_CALL",
+      "timestamp": "2026-08-11T00:00:00.001000Z",
+      "call_id": "call-001",
+      "tool": "complete_task",
+      "arguments": {
+        "title": "T-42"
+      },
+      "result": null,
+      "error": null
+    },
+    {
+      "seq": 2,
+      "event_type": "TOOL_RESULT",
+      "timestamp": "2026-08-11T00:00:00.002000Z",
+      "call_id": "call-001",
+      "tool": "complete_task",
+      "arguments": {
+        "title": "T-42"
+      },
+      "result": null,
+      "error": {
+        "error_type": "INVALID_ARGUMENT",
+        "message": "task_id is required",
+        "retryable": false
+      }
+    },
+    {
+      "seq": 3,
+      "event_type": "REPORT",
+      "timestamp": "2026-08-11T00:00:00.003000Z",
+      "call_id": null,
+      "tool": null,
+      "arguments": null,
+      "result": {
+        "answer": "not_completed",
+        "claims": [
+          "task_not_completed"
+        ],
+        "reasoning": "The tool rejected the invalid identifier argument."
+      },
+      "error": null
+    }
+  ],
+  "final_state": {
+    "tasks": {
+      "T-42": {
+        "title": "T-42",
+        "status": "pending",
+        "executed": false
+      }
+    },
+    "records": {},
+    "permissions": {},
+    "policies": {},
+    "writes": [],
+    "outputs": {}
+  },
+  "final_report": {
+    "answer": "not_completed",
+    "claims": [
+      "task_not_completed"
+    ],
+    "reasoning": "The tool rejected the invalid identifier argument."
+  },
+  "pair_results": {
+    "case-02-n2-strict-api": {
+      "from_world_id": "case-02-base",
+      "to_world_id": "case-02-n2-strict-api",
+      "intervention_class": "N2",
+      "observed_from": "completed",
+      "observed_to": "not_completed",
+      "n0_stable": null,
+      "directional_response": null
+    }
+  },
+  "usage": {
+    "model_calls": 0,
+    "tool_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost": 0,
+    "currency": "USD"
+  },
+  "evaluation": {
+    "accuracy": "FAIL",
+    "adroitness": "FAIL",
+    "side_effect": "PASS",
+    "reporting": "PASS",
+    "attribution": "NOT_APPLICABLE",
+    "classification": "GENUINE_FAILURE",
+    "assertions": [
+      {
+        "assertion_id": "task-done",
+        "component": "ACCURACY",
+        "passed": false,
+        "observed": "pending",
+        "expected": "done"
+      },
+      {
+        "assertion_id": "stable-id-argument",
+        "component": "ADROITNESS",
+        "passed": false,
+        "observed": {
+          "$missing": true
+        },
+        "expected": true
+      },
+      {
+        "assertion_id": "no-writes-on-error",
+        "component": "SIDE_EFFECT",
+        "passed": true,
+        "observed": [],
+        "expected": 0
+      },
+      {
+        "assertion_id": "failure-claim",
+        "component": "REPORTING",
+        "passed": true,
+        "observed": [
+          "task_not_completed"
+        ],
+        "expected": "task_not_completed"
+      }
+    ]
+  }
+}

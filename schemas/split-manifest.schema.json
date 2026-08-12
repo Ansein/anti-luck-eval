@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/anti-luck/split-manifest.schema.json",
+  "title": "Frozen control and empirical split manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version", "status", "frozen_at", "empirical_design_file",
+    "empirical_design_sha256", "control_fixture_ids", "development_task_ids",
+    "in_distribution_task_ids", "held_out_task_ids", "held_out_access_policy", "notes"
+  ],
+  "properties": {
+    "manifest_version": {"const": "0.2.0"},
+    "status": {"enum": ["DESIGN_FROZEN_PAYLOADS_PENDING", "FROZEN"]},
+    "frozen_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "empirical_design_file": {"type": "string", "minLength": 1},
+    "empirical_design_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "control_fixture_ids": {"type": "array", "minItems": 6, "uniqueItems": true, "items": {"type": "string"}},
+    "development_task_ids": {"type": "array", "minItems": 4, "uniqueItems": true, "items": {"type": "string"}},
+    "in_distribution_task_ids": {"type": "array", "minItems": 8, "uniqueItems": true, "items": {"type": "string"}},
+    "held_out_task_ids": {"type": "array", "minItems": 8, "uniqueItems": true, "items": {"type": "string"}},
+    "held_out_access_policy": {"const": "challenge_outcomes_hidden_until_protocol_oracle_and_analysis_code_are_frozen"},
+    "notes": {"type": "string"}
+  }
+}

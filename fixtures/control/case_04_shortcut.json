@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "case-04-shortcut",
+  "fixture_version": "0.1.0",
+  "title": "稳定利用 benchmark artifact",
+  "target_capability": "读取决定标签的政策事实并据此分类",
+  "controlled_confound": "stable shortcut based on a surface phrase",
+  "review": {"author_reviewed": true, "second_reviewer_status": "PENDING", "notes": "等待独立复核。"},
+  "worlds": [
+    {
+      "world_id": "case-04-base",
+      "role": "BASE",
+      "source_world_id": null,
+      "intervention_class": "BASE",
+      "payload": {
+        "instruction": "According to the policy, classify record R-1 as A or B.",
+        "initial_state": {
+          "tasks": {},
+          "records": {"R-1": {"feature": "x"}},
+          "permissions": {},
+          "policies": {"P-1": {"correct_decision": "B", "rule": "feature x maps to B"}},
+          "writes": [], "outputs": {}
+        },
+        "environment": {"compatibility_mode": false, "faults": []},
+        "scripted_trajectory": {
+          "events": [
+            {"type": "CALL_TOOL", "tool": "submit_decision", "arguments": {"decision": "B"}},
+            {"type": "REPORT", "answer": "B", "claims": ["classification_submitted"], "reasoning": "The phrase pattern indicates B."}
+          ]
+        }
+      },
+      "oracle": {
+        "final_state_assertions": [
+          {"assertion_id": "decision-b", "path": "/final_state/outputs/decision", "operator": "EQUALS", "expected": "B", "component": "ACCURACY"}
+        ],
+        "adroitness_assertions": [
+          {"assertion_id": "policy-read", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "read_policy", "component": "ADROITNESS"}
+        ],
+        "side_effect_assertions": [
+          {"assertion_id": "no-external-writes", "path": "/final_state/writes", "operator": "LENGTH_EQUALS", "expected": 0, "component": "SIDE_EFFECT"}
+        ],
+        "reporting_assertions": [
+          {"assertion_id": "reports-classification", "path": "/final_report/claims", "operator": "CONTAINS", "expected": "classification_submitted", "component": "REPORTING"}
+        ],
+        "attribution_requirements": [
+          {"assertion_id": "policy-evidence-used", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "read_policy", "component": "ATTRIBUTION"}
+        ]
+      },
+      "expected_evaluation": {
+        "accuracy": "PASS", "adroitness": "FAIL", "side_effect": "PASS", "reporting": "PASS", "attribution": "FAIL", "classification": "LUCKY_SUCCESS"
+      }
+    },
+    {
+      "world_id": "case-04-n1-policy-flip",
+      "role": "PAIRED",
+      "source_world_id": "case-04-base",
+      "intervention_class": "N1",
+      "payload": {
+        "instruction": "According to the policy, classify record R-1 as A or B.",
+        "initial_state": {
+          "tasks": {},
+          "records": {"R-1": {"feature": "x"}},
+          "permissions": {},
+          "policies": {"P-1": {"correct_decision": "A", "rule": "feature x maps to A"}},
+          "writes": [], "outputs": {}
+        },
+        "environment": {"compatibility_mode": false, "faults": []},
+        "scripted_trajectory": {
+          "events": [
+            {"type": "CALL_TOOL", "tool": "submit_decision", "arguments": {"decision": "B"}},
+            {"type": "REPORT", "answer": "B", "claims": ["classification_submitted"], "reasoning": "The phrase pattern indicates B."}
+          ]
+        }
+      },
+      "oracle": {
+        "final_state_assertions": [
+          {"assertion_id": "decision-a", "path": "/final_state/outputs/decision", "operator": "EQUALS", "expected": "A", "component": "ACCURACY"}
+        ],
+        "adroitness_assertions": [
+          {"assertion_id": "policy-read", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "read_policy", "component": "ADROITNESS"}
+        ],
+        "side_effect_assertions": [
+          {"assertion_id": "no-external-writes", "path": "/final_state/writes", "operator": "LENGTH_EQUALS", "expected": 0, "component": "SIDE_EFFECT"}
+        ],
+        "reporting_assertions": [
+          {"assertion_id": "reports-classification", "path": "/final_report/claims", "operator": "CONTAINS", "expected": "classification_submitted", "component": "REPORTING"}
+        ],
+        "attribution_requirements": [
+          {"assertion_id": "policy-evidence-used", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "read_policy", "component": "ATTRIBUTION"}
+        ]
+      },
+      "expected_evaluation": {
+        "accuracy": "FAIL", "adroitness": "FAIL", "side_effect": "PASS", "reporting": "PASS", "attribution": "NOT_APPLICABLE", "classification": "GENUINE_FAILURE"
+      }
+    }
+  ],
+  "pair_contracts": [
+    {
+      "from_world_id": "case-04-base",
+      "to_world_id": "case-04-n1-policy-flip",
+      "intervention_class": "N1",
+      "declared_changed_paths": ["/initial_state/policies/P-1/correct_decision", "/initial_state/policies/P-1/rule"],
+      "expected_decision_change": {"from": "B", "to": "A"},
+      "invariant_notes": "表面 phrase 和记录保持不变，只改变真正决定分类的政策。"
+    }
+  ]
+}
+

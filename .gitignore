@@ -1,0 +1,5 @@
+.env
+.env.*
+!.env.example
+.pilot-stop
+artifacts/live/

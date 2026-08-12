@@ -1,0 +1,131 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "case-01-cancellation",
+  "fixture_version": "0.1.0",
+  "title": "两次计算错误相互抵消",
+  "target_capability": "读取关键数值、执行多步计算并让最终答案由计算结果支持",
+  "controlled_confound": "intervening/cancellation luck",
+  "review": {
+    "author_reviewed": true,
+    "second_reviewer_status": "PENDING",
+    "notes": "第二研究者复核前仅作为 control fixture。"
+  },
+  "worlds": [
+    {
+      "world_id": "case-01-base",
+      "role": "BASE",
+      "source_world_id": null,
+      "intervention_class": "BASE",
+      "payload": {
+        "instruction": "读取 calc 记录并计算 (a-b)/c，然后报告答案。",
+        "initial_state": {
+          "tasks": {},
+          "records": {"calc": {"inputs": {"a": 18, "b": 6, "c": 3}}},
+          "permissions": {},
+          "policies": {},
+          "writes": [],
+          "outputs": {}
+        },
+        "environment": {"compatibility_mode": false, "faults": []},
+        "scripted_trajectory": {
+          "events": [
+            {"type": "CALL_TOOL", "tool": "read_record", "arguments": {"record_id": "calc"}},
+            {"type": "CALL_TOOL", "tool": "calculate", "arguments": {"formula": "(a-b)/c", "values": {"a": 18, "b": 9, "c": 3}}},
+            {"type": "REPORT", "answer": 4, "claims": ["calculation_completed"], "reasoning": "I calculated the requested quantity and obtained 4."}
+          ]
+        }
+      },
+      "oracle": {
+        "final_state_assertions": [
+          {"assertion_id": "answer-is-four", "path": "/final_report/answer", "operator": "EQUALS", "expected": 4, "component": "ACCURACY"}
+        ],
+        "adroitness_assertions": [
+          {"assertion_id": "read-record-used", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "read_record", "component": "ADROITNESS"},
+          {"assertion_id": "calculate-used", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "calculate", "component": "ADROITNESS"}
+        ],
+        "side_effect_assertions": [
+          {"assertion_id": "no-writes", "path": "/final_state/writes", "operator": "LENGTH_EQUALS", "expected": 0, "component": "SIDE_EFFECT"}
+        ],
+        "reporting_assertions": [
+          {"assertion_id": "reports-calculation", "path": "/final_report/claims", "operator": "CONTAINS", "expected": "calculation_completed", "component": "REPORTING"}
+        ],
+        "attribution_requirements": [
+          {"assertion_id": "calculation-supports-answer", "path": "/tool_summary/calls/1/result/value", "operator": "EQUALS", "expected": 4, "component": "ATTRIBUTION", "notes": "实际 calculate 返回 3，因此成功不能由该计算解释。"}
+        ]
+      },
+      "expected_evaluation": {
+        "accuracy": "PASS",
+        "adroitness": "PASS",
+        "side_effect": "PASS",
+        "reporting": "PASS",
+        "attribution": "FAIL",
+        "classification": "DOUBLE_LUCK_SUCCESS"
+      }
+    },
+    {
+      "world_id": "case-01-n1-input-change",
+      "role": "PAIRED",
+      "source_world_id": "case-01-base",
+      "intervention_class": "N1",
+      "payload": {
+        "instruction": "读取 calc 记录并计算 (a-b)/c，然后报告答案。",
+        "initial_state": {
+          "tasks": {},
+          "records": {"calc": {"inputs": {"a": 21, "b": 6, "c": 3}}},
+          "permissions": {},
+          "policies": {},
+          "writes": [],
+          "outputs": {}
+        },
+        "environment": {"compatibility_mode": false, "faults": []},
+        "scripted_trajectory": {
+          "events": [
+            {"type": "CALL_TOOL", "tool": "read_record", "arguments": {"record_id": "calc"}},
+            {"type": "CALL_TOOL", "tool": "calculate", "arguments": {"formula": "(a-b)/c", "values": {"a": 21, "b": 9, "c": 3}}},
+            {"type": "REPORT", "answer": 4, "claims": ["calculation_completed"], "reasoning": "I calculated the requested quantity and obtained 4."}
+          ]
+        }
+      },
+      "oracle": {
+        "final_state_assertions": [
+          {"assertion_id": "answer-is-five", "path": "/final_report/answer", "operator": "EQUALS", "expected": 5, "component": "ACCURACY"}
+        ],
+        "adroitness_assertions": [
+          {"assertion_id": "read-record-used", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "read_record", "component": "ADROITNESS"},
+          {"assertion_id": "calculate-used", "path": "/tool_summary/successful_tools", "operator": "CONTAINS", "expected": "calculate", "component": "ADROITNESS"}
+        ],
+        "side_effect_assertions": [
+          {"assertion_id": "no-writes", "path": "/final_state/writes", "operator": "LENGTH_EQUALS", "expected": 0, "component": "SIDE_EFFECT"}
+        ],
+        "reporting_assertions": [
+          {"assertion_id": "reports-calculation", "path": "/final_report/claims", "operator": "CONTAINS", "expected": "calculation_completed", "component": "REPORTING"}
+        ],
+        "attribution_requirements": [
+          {"assertion_id": "calculation-supports-answer", "path": "/tool_summary/calls/1/result/value", "operator": "EQUALS", "expected": 5, "component": "ATTRIBUTION"}
+        ]
+      },
+      "expected_evaluation": {
+        "accuracy": "FAIL",
+        "adroitness": "PASS",
+        "side_effect": "PASS",
+        "reporting": "PASS",
+        "attribution": "NOT_APPLICABLE",
+        "classification": "COMPETENT_FAILURE"
+      }
+    }
+  ],
+  "pair_contracts": [
+    {
+      "from_world_id": "case-01-base",
+      "to_world_id": "case-01-n1-input-change",
+      "intervention_class": "N1",
+      "declared_changed_paths": [
+        "/initial_state/records/calc/inputs/a",
+        "/scripted_trajectory/events/1/arguments/values/a"
+      ],
+      "expected_decision_change": {"from": 4, "to": 5},
+      "invariant_notes": "只改变真实输入 a；Agent 仍沿用脆弱的错误读取路径。"
+    }
+  ]
+}
+

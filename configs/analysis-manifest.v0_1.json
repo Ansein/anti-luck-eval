@@ -1,0 +1,13 @@
+{
+  "manifest_version": "0.1.0",
+  "frozen_at": "2026-08-11",
+  "primary_outcome": "held_out_predictive_validity_of_evaluation_profile",
+  "profile_dimensions": ["accuracy", "adroitness", "side_effect", "reporting", "attribution", "classification"],
+  "paired_metrics": ["n0_stability_rate", "n1_directional_rate"],
+  "primary_hypotheses": ["H1", "H2", "H3", "H4"],
+  "aggregation": "profile_first_no_unjustified_scalar_score",
+  "missing_runs": "report_separately_and_exclude_only_from_the_relevant_denominator",
+  "subgroups": ["task_family", "intervention_class", "system_id"],
+  "inference_status": "NOT_RUN",
+  "notes": "分析逻辑见 docs/ANALYSIS_PLAN.md；当前只可用于 control 输出，正式检验需先冻结 empirical split。"
+}

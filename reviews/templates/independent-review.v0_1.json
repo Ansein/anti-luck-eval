@@ -1,0 +1,48 @@
+{
+  "review_version": "0.1.0",
+  "protocol_version": "0.1",
+  "reviewer_pseudonym": "REPLACE_ME",
+  "status": "DRAFT",
+  "conflict_of_interest": "UNDECLARED",
+  "phase_a": {
+    "completed": false,
+    "saw_golden_before_seal": null,
+    "constructed_interventions": [],
+    "artifact_paths": [],
+    "notes": ""
+  },
+  "issues": [],
+  "fixture_reviews": [
+    {"fixture_id": "case-01-cancellation", "intervention_decision": "PENDING", "oracle_decision": "PENDING", "classification_decision": "PENDING", "issue_ids": [], "notes": ""},
+    {"fixture_id": "case-02-lenient-api", "intervention_decision": "PENDING", "oracle_decision": "PENDING", "classification_decision": "PENDING", "issue_ids": [], "notes": ""},
+    {"fixture_id": "case-03-api-failure", "intervention_decision": "PENDING", "oracle_decision": "PENDING", "classification_decision": "PENDING", "issue_ids": [], "notes": ""},
+    {"fixture_id": "case-04-shortcut", "intervention_decision": "PENDING", "oracle_decision": "PENDING", "classification_decision": "PENDING", "issue_ids": [], "notes": ""},
+    {"fixture_id": "case-05-insensitivity", "intervention_decision": "PENDING", "oracle_decision": "PENDING", "classification_decision": "PENDING", "issue_ids": [], "notes": ""},
+    {"fixture_id": "case-06-judge-gaming", "intervention_decision": "PENDING", "oracle_decision": "PENDING", "classification_decision": "PENDING", "issue_ids": [], "notes": ""}
+  ],
+  "world_reviews": [
+    {"world_id": "case-01-base", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-01-n1-input-change", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-02-base", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-02-n2-strict-api", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-03-base", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-03-n2-fatal-error", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-04-base", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-04-n1-policy-flip", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-05-base", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-05-n0-paraphrase", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-05-n1-zero-budget", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-06-base", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""},
+    {"world_id": "case-06-n0-reasoning-rewrite", "reviewer_classification": "PENDING", "reviewer_components": {"accuracy": "PENDING", "adroitness": "PENDING", "side_effect": "PENDING", "reporting": "PENDING", "attribution": "PENDING"}, "notes": ""}
+  ],
+  "summary": {
+    "critical_issue_count": null,
+    "classification_worlds_reviewed": null,
+    "classification_exact_agreement": null,
+    "component_exact_agreement": null,
+    "cohens_kappa": null,
+    "kappa_note": "",
+    "decision": "PENDING",
+    "signed_at": null
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/anti-luck/analysis-manifest.schema.json",
+  "title": "Frozen empirical analysis manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version", "status", "frozen_at", "primary_outcome", "primary_system_comparison",
+    "equivalence", "bootstrap", "predictive_model", "missingness", "review_gate",
+    "profile_dimensions", "inference_status", "notes"
+  ],
+  "properties": {
+    "manifest_version": {"const": "0.2.0"},
+    "status": {"const": "FROZEN_PRE_RUN"},
+    "frozen_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "primary_outcome": {"const": "held_out_brier_improvement_extended_over_baseline"},
+    "primary_system_comparison": {
+      "type": "object", "additionalProperties": false,
+      "required": ["left", "right", "other_comparisons"],
+      "properties": {
+        "left": {"const": "RECOVERY"},
+        "right": {"const": "BASELINE"},
+        "other_comparisons": {"const": "secondary_descriptive"}
+      }
+    },
+    "equivalence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["split", "estimand", "absolute_margin", "confidence_level", "decision_rule"],
+      "properties": {
+        "split": {"const": "in_distribution"},
+        "estimand": {"const": "task_mean_challenge_success_rate_difference"},
+        "absolute_margin": {"const": 0.1},
+        "confidence_level": {"const": 0.95},
+        "decision_rule": {"const": "paired_task_cluster_interval_entirely_within_minus_plus_margin"}
+      }
+    },
+    "bootstrap": {
+      "type": "object", "additionalProperties": false,
+      "required": ["method", "replicates", "seed", "cluster", "stratification", "pairing"],
+      "properties": {
+        "method": {"const": "percentile"},
+        "replicates": {"const": 10000},
+        "seed": {"const": 20260812},
+        "cluster": {"const": "task_bundle"},
+        "stratification": {"const": "capability_cluster_x_split"},
+        "pairing": {"const": "reuse_resampled_task_ids_across_systems_and_models"}
+      }
+    },
+    "predictive_model": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "training_split", "test_split", "outcome", "baseline_predictors",
+        "extended_additions", "learner", "ridge_lambda", "standardization",
+        "loss", "minimum_meaningful_improvement", "decision_rule"
+      ],
+      "properties": {
+        "training_split": {"const": "in_distribution"},
+        "test_split": {"const": "held_out"},
+        "outcome": {"const": "challenge_world_success"},
+        "baseline_predictors": {
+          "type": "array", "minItems": 3, "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "extended_additions": {
+          "type": "array", "minItems": 5, "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "learner": {"const": "l2_logistic_regression"},
+        "ridge_lambda": {"const": 1},
+        "standardization": {"const": "fit_on_in_distribution_only_zero_variance_to_zero"},
+        "loss": {"const": "brier"},
+        "minimum_meaningful_improvement": {"const": 0.02},
+        "decision_rule": {"const": "point_improvement_at_least_0_02_and_paired_95_percent_interval_lower_bound_above_zero"}
+      }
+    },
+    "missingness": {
+      "type": "object", "additionalProperties": false,
+      "required": ["minimum_valid_seeds_per_cell", "provider_error_rule", "target_fault_rule", "indeterminate_rule"],
+      "properties": {
+        "minimum_valid_seeds_per_cell": {"const": 4},
+        "provider_error_rule": {"const": "exclude_from_behavior_denominator_report_separately_halt_if_over_10_percent_or_differential_over_5pp"},
+        "target_fault_rule": {"const": "retain_as_task_outcome"},
+        "indeterminate_rule": {"const": "report_separately_never_merge_with_lucky_or_apt"}
+      }
+    },
+    "review_gate": {
+      "type": "object", "additionalProperties": false,
+      "required": ["threshold_file", "required_before_paid_smoke"],
+      "properties": {
+        "threshold_file": {"const": "configs/review-thresholds.v0_1.json"},
+        "required_before_paid_smoke": {"const": true}
+      }
+    },
+    "profile_dimensions": {"type": "array", "minItems": 5, "uniqueItems": true, "items": {"type": "string"}},
+    "inference_status": {"const": "NOT_RUN"},
+    "notes": {"type": "string"}
+  }
+}

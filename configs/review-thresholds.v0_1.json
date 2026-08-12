@@ -1,0 +1,11 @@
+{
+  "review_version": "0.1.0",
+  "minimum_worlds": 13,
+  "required_constructed_interventions": ["N0", "N1", "N2"],
+  "maximum_critical_issues": 0,
+  "minimum_classification_exact_agreement": 0.8461538461538461,
+  "minimum_component_exact_agreement": 0.9,
+  "minimum_cohens_kappa": 0.7,
+  "kappa_exception": "允许在边际分布退化导致 kappa 不可定义时记为 null，但必须填写 kappa_note；不得据此声称达到 kappa 阈值。",
+  "interpretation": "这些值是本项目预先冻结的 operational gate，不是普适可靠性等级。所有 critical issue 和逐项分歧仍须在运行前解决。"
+}

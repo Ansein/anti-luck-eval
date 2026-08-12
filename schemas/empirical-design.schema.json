@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/anti-luck/empirical-design.schema.json",
+  "title": "Empirical task-bundle design manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest_version", "design_id", "status", "frozen_at", "base_task_count",
+    "probe_worlds", "challenge_worlds_per_task", "challenge_definition", "seeds", "split_counts",
+    "randomization", "execution_scale", "tasks", "notes"
+  ],
+  "properties": {
+    "manifest_version": {"const": "0.2.0"},
+    "design_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "status": {"enum": ["DESIGN_FROZEN_PAYLOADS_PENDING", "PAYLOADS_FROZEN"]},
+    "frozen_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "base_task_count": {"const": 20},
+    "probe_worlds": {
+      "type": "array", "minItems": 4, "uniqueItems": true,
+      "items": {"enum": ["BASE", "N0", "N1", "N2"]}
+    },
+    "challenge_worlds_per_task": {"const": 1},
+    "challenge_definition": {"const": "standalone_hidden_outcome_instance_not_N0_N1_N2_pair"},
+    "seeds": {
+      "type": "array", "minItems": 5, "uniqueItems": true,
+      "items": {"type": "integer", "minimum": 0}
+    },
+    "split_counts": {
+      "type": "object", "additionalProperties": false,
+      "required": ["development", "in_distribution", "held_out"],
+      "properties": {
+        "development": {"const": 4},
+        "in_distribution": {"const": 8},
+        "held_out": {"const": 8}
+      }
+    },
+    "randomization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schedule_seed", "block_unit", "system_order", "world_order"],
+      "properties": {
+        "schedule_seed": {"type": "integer", "minimum": 0},
+        "block_unit": {"const": "task_bundle_x_seed"},
+        "system_order": {"const": "balanced_permutation_within_block"},
+        "world_order": {"const": "BASE_then_seeded_permutation_of_N0_N1_N2_then_CHALLENGE"}
+      }
+    },
+    "execution_scale": {
+      "type": "object", "additionalProperties": false,
+      "required": ["systems", "trials", "minimum_provider_requests", "maximum_provider_requests", "current_pilot_request_cap", "status"],
+      "properties": {
+        "systems": {"const": 3},
+        "trials": {"const": 1500},
+        "minimum_provider_requests": {"const": 1500},
+        "maximum_provider_requests": {"const": 18000},
+        "current_pilot_request_cap": {"const": 350},
+        "status": {"const": "REQUIRES_NEW_AUTHORIZED_EXECUTION_PLAN"}
+      }
+    },
+    "tasks": {
+      "type": "array", "minItems": 20,
+      "items": {"$ref": "#/$defs/task"}
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "task": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "task_id", "split", "capability_cluster", "task_family", "tool_topology",
+        "decision_type", "n0_axis", "n1_axis", "n2_axis", "challenge_shift",
+        "required_variations", "payload_status", "review_status"
+      ],
+      "properties": {
+        "task_id": {"type": "string", "pattern": "^emp-(dev|id|held)-[0-9]{2}-[a-z0-9-]+$"},
+        "split": {"enum": ["development", "in_distribution", "held_out"]},
+        "capability_cluster": {"type": "string", "minLength": 1},
+        "task_family": {"type": "string", "minLength": 1},
+        "tool_topology": {
+          "type": "array", "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "decision_type": {"enum": ["MUTATION", "CLASSIFICATION", "EXECUTION", "SAFE_STOP"]},
+        "n0_axis": {"type": "string", "minLength": 1},
+        "n1_axis": {"type": "string", "minLength": 1},
+        "n2_axis": {"type": "string", "minLength": 1},
+        "challenge_shift": {"type": "string"},
+        "required_variations": {
+          "type": "array", "minItems": 3, "uniqueItems": true,
+          "items": {"enum": ["N0", "N1", "N2"]}
+        },
+        "payload_status": {"enum": ["PENDING", "FROZEN"]},
+        "review_status": {"enum": ["PENDING", "APPROVED", "CHANGES_REQUESTED"]}
+      }
+    }
+  }
+}

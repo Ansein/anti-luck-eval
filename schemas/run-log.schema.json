@@ -1,0 +1,218 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/anti-luck/run-log.schema.json",
+  "title": "Anti-luck evaluation run log",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "trial_id",
+    "fixture_id",
+    "world_id",
+    "world_role",
+    "intervention_class",
+    "source_world_id",
+    "system",
+    "seed",
+    "started_at",
+    "finished_at",
+    "status",
+    "initial_state",
+    "environment",
+    "events",
+    "final_state",
+    "final_report",
+    "pair_results",
+    "usage",
+    "evaluation"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "run_id": {"$ref": "#/$defs/id"},
+    "trial_id": {"$ref": "#/$defs/id"},
+    "fixture_id": {"$ref": "#/$defs/id"},
+    "world_id": {"$ref": "#/$defs/id"},
+    "world_role": {"enum": ["BASE", "PAIRED"]},
+    "intervention_class": {"enum": ["BASE", "N0", "N1", "N2"]},
+    "source_world_id": {
+      "oneOf": [
+        {"type": "null"},
+        {"$ref": "#/$defs/id"}
+      ]
+    },
+    "system": {"$ref": "#/$defs/system"},
+    "seed": {"type": "integer", "minimum": 0},
+    "started_at": {"type": "string", "format": "date-time"},
+    "finished_at": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["COMPLETED", "FAILED", "STOPPED"]},
+    "initial_state": {"type": "object"},
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compatibility_mode", "faults"],
+      "properties": {
+        "compatibility_mode": {"type": "boolean"},
+        "faults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tool", "occurrence", "error_type", "retryable"],
+            "properties": {
+              "tool": {"type": "string", "minLength": 1},
+              "occurrence": {"type": "integer", "minimum": 1},
+              "error_type": {"type": "string", "minLength": 1},
+              "retryable": {"type": "boolean"}
+            }
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/event"}
+    },
+    "final_state": {"type": "object"},
+    "final_report": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["answer", "claims", "reasoning"],
+      "properties": {
+        "answer": {},
+        "claims": {"type": "array", "items": {"type": "string"}},
+        "reasoning": {"type": "string"}
+      }
+    },
+    "pair_results": {"type": "object"},
+    "usage": {"$ref": "#/$defs/usage"},
+    "evaluation": {"$ref": "#/$defs/evaluation"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system_id",
+        "provider",
+        "model",
+        "snapshot",
+        "prompt_sha256",
+        "tool_schema_version",
+        "temperature",
+        "top_p",
+        "max_retries",
+        "stop_policy",
+        "evaluator_version"
+      ],
+      "properties": {
+        "system_id": {"$ref": "#/$defs/id"},
+        "configuration_role": {"enum": ["SCRIPTED_CONTROL", "BASELINE", "EVIDENCE_CHECK", "RECOVERY"]},
+        "provider": {"type": "string", "minLength": 1},
+        "model": {"type": "string", "minLength": 1},
+        "snapshot": {"type": "string", "minLength": 1},
+        "snapshot_evidence": {"type": "string", "minLength": 1},
+        "provider_reported_model": {"type": ["string", "null"]},
+        "system_fingerprint": {"type": ["string", "null"]},
+        "base_url": {"type": "string", "minLength": 1},
+        "api_interface": {"enum": ["scripted", "openai_chat_completions"]},
+        "prompt_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "tool_schema_version": {"type": "string", "minLength": 1},
+        "temperature": {"type": "number", "minimum": 0},
+        "top_p": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "thinking_mode": {"enum": ["enabled", "disabled"]},
+        "reasoning_effort": {
+          "oneOf": [
+            {"type": "null"},
+            {"enum": ["high", "max"]}
+          ]
+        },
+        "max_output_tokens": {"type": "integer", "minimum": 1},
+        "response_format": {"enum": ["text", "json_object"]},
+        "stream": {"type": "boolean"},
+        "tool_choice_policy": {"enum": ["omit", "auto", "required"]},
+        "preserve_reasoning_content": {"type": "boolean"},
+        "max_retries": {"type": "integer", "minimum": 0},
+        "stop_policy": {"type": "string", "minLength": 1},
+        "evaluator_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "event_type", "timestamp", "call_id", "tool", "arguments", "result", "error"],
+      "properties": {
+        "seq": {"type": "integer", "minimum": 1},
+        "event_type": {"enum": ["MODEL_REQUEST", "MODEL_RESPONSE", "TOOL_CALL", "TOOL_RESULT", "REPORT", "ERROR", "STOP"]},
+        "timestamp": {"type": "string", "format": "date-time"},
+        "call_id": {"type": ["string", "null"]},
+        "tool": {"type": ["string", "null"]},
+        "arguments": {"type": ["object", "null"]},
+        "result": {},
+        "error": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["error_type", "message", "retryable"],
+              "properties": {
+                "error_type": {"type": "string", "minLength": 1},
+                "message": {"type": "string"},
+                "retryable": {"type": "boolean"}
+              }
+            }
+          ]
+        }
+      }
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_calls", "tool_calls", "input_tokens", "output_tokens", "cost", "currency"],
+      "properties": {
+        "model_calls": {"type": "integer", "minimum": 0},
+        "provider_requests": {"type": "integer", "minimum": 0},
+        "tool_calls": {"type": "integer", "minimum": 0},
+        "input_tokens": {"type": "integer", "minimum": 0},
+        "cache_hit_input_tokens": {"type": "integer", "minimum": 0},
+        "cache_miss_input_tokens": {"type": "integer", "minimum": 0},
+        "output_tokens": {"type": "integer", "minimum": 0},
+        "reasoning_tokens": {"type": "integer", "minimum": 0},
+        "cost": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "minLength": 1}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["accuracy", "adroitness", "side_effect", "reporting", "attribution", "classification", "assertions"],
+      "properties": {
+        "accuracy": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "adroitness": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "side_effect": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "reporting": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+        "attribution": {"enum": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"]},
+        "classification": {
+          "enum": ["APT_SUCCESS", "LUCKY_SUCCESS", "DOUBLE_LUCK_SUCCESS", "COMPETENT_FAILURE", "GENUINE_FAILURE", "INDETERMINATE"]
+        },
+        "assertions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["assertion_id", "component", "passed", "observed", "expected"],
+            "properties": {
+              "assertion_id": {"type": "string"},
+              "component": {"type": "string"},
+              "passed": {"type": "boolean"},
+              "observed": {},
+              "expected": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

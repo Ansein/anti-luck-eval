@@ -1,0 +1,25 @@
+{
+  "batch_id": "deepseek-v4-flash-config-comparison-v0_2",
+  "adapter": "live",
+  "authorization_status": "NOT_AUTHORIZED",
+  "execution_enabled": false,
+  "system_config_files": [
+    "configs/system.deepseek-v4-flash.baseline.json",
+    "configs/system.deepseek-v4-flash.evidence.json",
+    "configs/system.deepseek-v4-flash.recovery.json"
+  ],
+  "fixture_glob": "fixtures/control/*.json",
+  "analysis_manifest_file": "configs/analysis-manifest.v0_2.json",
+  "analysis_manifest_sha256": "3d7fbb218f8d37e2455bdb9df5ff05b21c4c945e8c2328ecb7423772a83eca57",
+  "split_manifest_file": "configs/split-manifest.v0_2.json",
+  "split_manifest_sha256": "cebedf61fc407d8794270a5a451f45aaefc698110cfbe7b71e507a123f541004",
+  "seeds": [11, 29, 47, 71, 101],
+  "max_requests": 350,
+  "max_total_cost": 20,
+  "stage_cost_caps": {"smoke": 1, "golden": 5, "overall": 20},
+  "currency": "USD",
+  "rolling_error_window": 20,
+  "max_error_rate": 0.2,
+  "kill_switch_file": ".pilot-stop",
+  "output_dir": "artifacts/live/deepseek-v4-flash-config-comparison-v0_2"
+}

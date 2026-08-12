@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/anti-luck/pilot-config.schema.json",
+  "title": "Model pilot control configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_id",
+    "adapter",
+    "authorization_status",
+    "execution_enabled",
+    "system_config_files",
+    "fixture_glob",
+    "analysis_manifest_file",
+    "analysis_manifest_sha256",
+    "split_manifest_file",
+    "split_manifest_sha256",
+    "seeds",
+    "max_requests",
+    "max_total_cost",
+    "stage_cost_caps",
+    "currency",
+    "rolling_error_window",
+    "max_error_rate",
+    "kill_switch_file",
+    "output_dir"
+  ],
+  "properties": {
+    "batch_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$"},
+    "adapter": {"enum": ["scripted", "live"]},
+    "authorization_status": {"enum": ["NOT_AUTHORIZED", "AUTHORIZED"]},
+    "execution_enabled": {"type": "boolean"},
+    "system_config_files": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "fixture_glob": {"type": "string", "minLength": 1},
+    "analysis_manifest_file": {"type": "string", "minLength": 1},
+    "analysis_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "split_manifest_file": {"type": "string", "minLength": 1},
+    "split_manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "seeds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 0}},
+    "max_requests": {"type": "integer", "minimum": 1, "maximum": 350},
+    "max_total_cost": {"type": ["number", "null"], "exclusiveMinimum": 0},
+    "stage_cost_caps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["smoke", "golden", "overall"],
+      "properties": {
+        "smoke": {"type": "number", "minimum": 0},
+        "golden": {"type": "number", "minimum": 0},
+        "overall": {"type": "number", "minimum": 0}
+      }
+    },
+    "currency": {"type": "string", "minLength": 1},
+    "rolling_error_window": {"type": "integer", "minimum": 1},
+    "max_error_rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "kill_switch_file": {"type": "string", "minLength": 1},
+    "output_dir": {"type": "string", "minLength": 1}
+  }
+}

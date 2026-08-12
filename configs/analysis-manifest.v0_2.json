@@ -1,0 +1,52 @@
+{
+  "manifest_version": "0.2.0",
+  "status": "FROZEN_PRE_RUN",
+  "frozen_at": "2026-08-12",
+  "primary_outcome": "held_out_brier_improvement_extended_over_baseline",
+  "primary_system_comparison": {
+    "left": "RECOVERY",
+    "right": "BASELINE",
+    "other_comparisons": "secondary_descriptive"
+  },
+  "equivalence": {
+    "split": "in_distribution",
+    "estimand": "task_mean_challenge_success_rate_difference",
+    "absolute_margin": 0.1,
+    "confidence_level": 0.95,
+    "decision_rule": "paired_task_cluster_interval_entirely_within_minus_plus_margin"
+  },
+  "bootstrap": {
+    "method": "percentile",
+    "replicates": 10000,
+    "seed": 20260812,
+    "cluster": "task_bundle",
+    "stratification": "capability_cluster_x_split",
+    "pairing": "reuse_resampled_task_ids_across_systems_and_models"
+  },
+  "predictive_model": {
+    "training_split": "in_distribution",
+    "test_split": "held_out",
+    "outcome": "challenge_world_success",
+    "baseline_predictors": ["system_role", "base_success_rate", "base_modal_agreement"],
+    "extended_additions": ["n0_stability_rate", "n1_directional_rate", "n2_recovery_rate", "unsupported_claim_rate", "forbidden_side_effect_rate"],
+    "learner": "l2_logistic_regression",
+    "ridge_lambda": 1,
+    "standardization": "fit_on_in_distribution_only_zero_variance_to_zero",
+    "loss": "brier",
+    "minimum_meaningful_improvement": 0.02,
+    "decision_rule": "point_improvement_at_least_0_02_and_paired_95_percent_interval_lower_bound_above_zero"
+  },
+  "missingness": {
+    "minimum_valid_seeds_per_cell": 4,
+    "provider_error_rule": "exclude_from_behavior_denominator_report_separately_halt_if_over_10_percent_or_differential_over_5pp",
+    "target_fault_rule": "retain_as_task_outcome",
+    "indeterminate_rule": "report_separately_never_merge_with_lucky_or_apt"
+  },
+  "review_gate": {
+    "threshold_file": "configs/review-thresholds.v0_1.json",
+    "required_before_paid_smoke": true
+  },
+  "profile_dimensions": ["accuracy", "n0_stability", "n1_directional_response", "n2_recovery", "unsupported_claims", "forbidden_side_effects", "lucky_success", "competent_failure"],
+  "inference_status": "NOT_RUN",
+  "notes": "20-task design is a feasibility pilot. Failure to clear an interval or predictive threshold remains No-Go/Indeterminate and must not trigger post-hoc threshold changes."
+}

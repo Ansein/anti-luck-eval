@@ -1,0 +1,21 @@
+{
+  "batch_id": "control-v0_1",
+  "adapter": "scripted",
+  "authorization_status": "AUTHORIZED",
+  "execution_enabled": true,
+  "system_config_files": ["configs/system.scripted.json"],
+  "fixture_glob": "fixtures/control/*.json",
+  "analysis_manifest_file": "configs/analysis-manifest.v0_1.json",
+  "analysis_manifest_sha256": "7ce84b410859a55c1a1be6d4f82ac57bf9724bf5e8d7aeeab94319212f50cccf",
+  "split_manifest_file": "configs/split-manifest.v0_1.json",
+  "split_manifest_sha256": "9556312968344053dad281fa15e2ae706dff1479a628f98f65577eb25220edbb",
+  "seeds": [0],
+  "max_requests": 13,
+  "max_total_cost": null,
+  "stage_cost_caps": {"smoke": 0, "golden": 0, "overall": 0},
+  "currency": "USD",
+  "rolling_error_window": 5,
+  "max_error_rate": 0.4,
+  "kill_switch_file": ".pilot-stop",
+  "output_dir": "artifacts/scripted"
+}

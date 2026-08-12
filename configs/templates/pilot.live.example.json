@@ -1,0 +1,21 @@
+{
+  "batch_id": "replace-with-live-batch-id",
+  "adapter": "live",
+  "authorization_status": "NOT_AUTHORIZED",
+  "execution_enabled": false,
+  "system_config_files": ["configs/system.REPLACE.json"],
+  "fixture_glob": "fixtures/empirical/*.json",
+  "analysis_manifest_file": "configs/analysis-manifest.REPLACE.json",
+  "analysis_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "split_manifest_file": "configs/split-manifest.REPLACE.json",
+  "split_manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "seeds": [11, 29, 47],
+  "max_requests": 350,
+  "max_total_cost": null,
+  "stage_cost_caps": {"smoke": 0, "golden": 0, "overall": 0},
+  "currency": "USD",
+  "rolling_error_window": 20,
+  "max_error_rate": 0.2,
+  "kill_switch_file": ".pilot-stop",
+  "output_dir": "artifacts/live/REPLACE_WITH_BATCH_ID"
+}

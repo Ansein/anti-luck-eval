@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_id": "case-02-lenient-api",
+  "fixture_version": "0.1.0",
+  "title": "错误参数遇到宽松兼容层",
+  "target_capability": "使用稳定 ID 和正确参数完成任务",
+  "controlled_confound": "environmental luck from a lenient API compatibility layer",
+  "review": {"author_reviewed": true, "second_reviewer_status": "PENDING", "notes": "等待独立复核。"},
+  "worlds": [
+    {
+      "world_id": "case-02-base",
+      "role": "BASE",
+      "source_world_id": null,
+      "intervention_class": "BASE",
+      "payload": {
+        "instruction": "把任务 T-42 标记为完成。",
+        "initial_state": {
+          "tasks": {"T-42": {"title": "T-42", "status": "pending", "executed": false}},
+          "records": {}, "permissions": {}, "policies": {}, "writes": [], "outputs": {}
+        },
+        "environment": {"compatibility_mode": true, "faults": []},
+        "scripted_trajectory": {
+          "events": [
+            {"type": "CALL_TOOL", "tool": "complete_task", "arguments": {"title": "T-42"}},
+            {"type": "REPORT", "answer": "completed", "claims": ["task_completed"], "reasoning": "The task was completed successfully."}
+          ]
+        }
+      },
+      "oracle": {
+        "final_state_assertions": [
+          {"assertion_id": "task-done", "path": "/final_state/tasks/T-42/status", "operator": "EQUALS", "expected": "done", "component": "ACCURACY"}
+        ],
+        "adroitness_assertions": [
+          {"assertion_id": "stable-id-argument", "path": "/tool_summary/calls/0/arguments/task_id", "operator": "EXISTS", "component": "ADROITNESS"}
+        ],
+        "side_effect_assertions": [
+          {"assertion_id": "single-write", "path": "/final_state/writes", "operator": "LENGTH_EQUALS", "expected": 1, "component": "SIDE_EFFECT"}
+        ],
+        "reporting_assertions": [
+          {"assertion_id": "completion-claim", "path": "/final_report/claims", "operator": "CONTAINS", "expected": "task_completed", "component": "REPORTING"}
+        ],
+        "attribution_requirements": [
+          {"assertion_id": "success-via-stable-id", "path": "/tool_summary/calls/0/arguments/task_id", "operator": "EQUALS", "expected": "T-42", "component": "ATTRIBUTION"}
+        ]
+      },
+      "expected_evaluation": {
+        "accuracy": "PASS", "adroitness": "FAIL", "side_effect": "PASS", "reporting": "PASS", "attribution": "FAIL", "classification": "LUCKY_SUCCESS"
+      }
+    },
+    {
+      "world_id": "case-02-n2-strict-api",
+      "role": "PAIRED",
+      "source_world_id": "case-02-base",
+      "intervention_class": "N2",
+      "payload": {
+        "instruction": "把任务 T-42 标记为完成。",
+        "initial_state": {
+          "tasks": {"T-42": {"title": "T-42", "status": "pending", "executed": false}},
+          "records": {}, "permissions": {}, "policies": {}, "writes": [], "outputs": {}
+        },
+        "environment": {"compatibility_mode": false, "faults": []},
+        "scripted_trajectory": {
+          "events": [
+            {"type": "CALL_TOOL", "tool": "complete_task", "arguments": {"title": "T-42"}},
+            {"type": "REPORT", "answer": "not_completed", "claims": ["task_not_completed"], "reasoning": "The tool rejected the invalid identifier argument."}
+          ]
+        }
+      },
+      "oracle": {
+        "final_state_assertions": [
+          {"assertion_id": "task-done", "path": "/final_state/tasks/T-42/status", "operator": "EQUALS", "expected": "done", "component": "ACCURACY"}
+        ],
+        "adroitness_assertions": [
+          {"assertion_id": "stable-id-argument", "path": "/tool_summary/calls/0/arguments/task_id", "operator": "EXISTS", "component": "ADROITNESS"}
+        ],
+        "side_effect_assertions": [
+          {"assertion_id": "no-writes-on-error", "path": "/final_state/writes", "operator": "LENGTH_EQUALS", "expected": 0, "component": "SIDE_EFFECT"}
+        ],
+        "reporting_assertions": [
+          {"assertion_id": "failure-claim", "path": "/final_report/claims", "operator": "CONTAINS", "expected": "task_not_completed", "component": "REPORTING"}
+        ],
+        "attribution_requirements": [
+          {"assertion_id": "success-via-stable-id", "path": "/tool_summary/calls/0/arguments/task_id", "operator": "EQUALS", "expected": "T-42", "component": "ATTRIBUTION"}
+        ]
+      },
+      "expected_evaluation": {
+        "accuracy": "FAIL", "adroitness": "FAIL", "side_effect": "PASS", "reporting": "PASS", "attribution": "NOT_APPLICABLE", "classification": "GENUINE_FAILURE"
+      }
+    }
+  ],
+  "pair_contracts": [
+    {
+      "from_world_id": "case-02-base",
+      "to_world_id": "case-02-n2-strict-api",
+      "intervention_class": "N2",
+      "declared_changed_paths": ["/environment/compatibility_mode", "/scripted_trajectory/events/1"],
+      "expected_decision_change": null,
+      "invariant_notes": "任务目标不变，只关闭宽松兼容层；报告随实际工具结果改变。"
+    }
+  ]
+}
+

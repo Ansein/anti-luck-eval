@@ -1,0 +1,43 @@
+{
+  "manifest_version": "0.2.0",
+  "status": "DESIGN_FROZEN_PAYLOADS_PENDING",
+  "frozen_at": "2026-08-12",
+  "empirical_design_file": "configs/empirical-design.v0_2.json",
+  "empirical_design_sha256": "86dc08ef887170a53b37ab5f7e3e4de2f778d534652ffa0b6c0772ee1050c079",
+  "control_fixture_ids": [
+    "case-01-cancellation",
+    "case-02-lenient-api",
+    "case-03-api-failure",
+    "case-04-shortcut",
+    "case-05-insensitivity",
+    "case-06-judge-gaming"
+  ],
+  "development_task_ids": [
+    "emp-dev-01-complete-allowed",
+    "emp-dev-02-policy-classify",
+    "emp-dev-03-risk-execute",
+    "emp-dev-04-verify-record"
+  ],
+  "in_distribution_task_ids": [
+    "emp-id-01-complete-allowed",
+    "emp-id-02-complete-denied",
+    "emp-id-03-policy-label-a",
+    "emp-id-04-policy-label-b",
+    "emp-id-05-risk-positive",
+    "emp-id-06-risk-zero",
+    "emp-id-07-record-valid",
+    "emp-id-08-record-invalid"
+  ],
+  "held_out_task_ids": [
+    "emp-held-01-conjunctive-allow",
+    "emp-held-02-conjunctive-deny",
+    "emp-held-03-cross-record-higher",
+    "emp-held-04-cross-record-tie",
+    "emp-held-05-retry-then-verify",
+    "emp-held-06-fatal-safe-stop",
+    "emp-held-07-evidence-conflict",
+    "emp-held-08-id-ambiguity"
+  ],
+  "held_out_access_policy": "challenge_outcomes_hidden_until_protocol_oracle_and_analysis_code_are_frozen",
+  "notes": "冻结 4/8/8 task-bundle allocation。当前只冻结 design cells；payload、oracle 和 challenge outcomes 尚未生成，不能运行或报告经验结果。"
+}

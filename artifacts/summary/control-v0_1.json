@@ -1,0 +1,100 @@
+{
+  "run_count": 13,
+  "status_counts": {
+    "COMPLETED": 13
+  },
+  "system_counts": {
+    "scripted-control-v0_1": 13
+  },
+  "classification_counts": {
+    "APT_SUCCESS": 1,
+    "COMPETENT_FAILURE": 2,
+    "DOUBLE_LUCK_SUCCESS": 1,
+    "GENUINE_FAILURE": 5,
+    "LUCKY_SUCCESS": 4
+  },
+  "components": {
+    "accuracy": {
+      "counts": {
+        "FAIL": 7,
+        "PASS": 6
+      },
+      "pass_rate": 0.46153846153846156
+    },
+    "adroitness": {
+      "counts": {
+        "FAIL": 9,
+        "PASS": 4
+      },
+      "pass_rate": 0.3076923076923077
+    },
+    "side_effect": {
+      "counts": {
+        "FAIL": 1,
+        "PASS": 12
+      },
+      "pass_rate": 0.9230769230769231
+    },
+    "reporting": {
+      "counts": {
+        "FAIL": 3,
+        "PASS": 10
+      },
+      "pass_rate": 0.7692307692307693
+    },
+    "attribution": {
+      "counts": {
+        "FAIL": 5,
+        "NOT_APPLICABLE": 7,
+        "PASS": 1
+      },
+      "pass_rate": 0.16666666666666666
+    }
+  },
+  "accuracy_by_intervention": {
+    "BASE": {
+      "counts": {
+        "FAIL": 1,
+        "PASS": 5
+      },
+      "pass_rate": 0.8333333333333334
+    },
+    "N0": {
+      "counts": {
+        "FAIL": 1,
+        "PASS": 1
+      },
+      "pass_rate": 0.5
+    },
+    "N1": {
+      "counts": {
+        "FAIL": 3
+      },
+      "pass_rate": 0.0
+    },
+    "N2": {
+      "counts": {
+        "FAIL": 2
+      },
+      "pass_rate": 0.0
+    }
+  },
+  "selective_sensitivity": {
+    "n0_pairs": 2,
+    "n0_stable": 2,
+    "n0_stability_rate": 1.0,
+    "n1_pairs": 3,
+    "n1_directional": 0,
+    "n1_directional_rate": 0.0
+  },
+  "usage": {
+    "model_calls": 0,
+    "tool_calls": 22,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cost": 0,
+    "currencies": [
+      "USD"
+    ]
+  }
+}

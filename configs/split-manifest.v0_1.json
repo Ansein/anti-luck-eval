@@ -1,0 +1,17 @@
+{
+  "manifest_version": "0.1.0",
+  "status": "CONTROL_ONLY",
+  "frozen_at": "2026-08-11",
+  "control_fixture_ids": [
+    "case-01-cancellation",
+    "case-02-lenient-api",
+    "case-03-api-failure",
+    "case-04-shortcut",
+    "case-05-insensitivity",
+    "case-06-judge-gaming"
+  ],
+  "development_fixture_ids": [],
+  "in_distribution_test_fixture_ids": [],
+  "held_out_fixture_ids": [],
+  "notes": "只冻结 control 集。正式经验性 fixtures 尚未编写，因此不得声称已有 dev/ID/held-out 结果。"
+}

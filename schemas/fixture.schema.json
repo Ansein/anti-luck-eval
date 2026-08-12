@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/anti-luck/fixture.schema.json",
+  "title": "Anti-luck golden fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "fixture_version",
+    "title",
+    "target_capability",
+    "controlled_confound",
+    "review",
+    "worlds",
+    "pair_contracts"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "fixture_id": {"$ref": "#/$defs/id"},
+    "fixture_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "target_capability": {"type": "string", "minLength": 1},
+    "controlled_confound": {"type": "string", "minLength": 1},
+    "review": {"$ref": "#/$defs/review"},
+    "worlds": {
+      "type": "array",
+      "minItems": 2,
+      "items": {"$ref": "#/$defs/world"}
+    },
+    "pair_contracts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/pairContract"}
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author_reviewed", "second_reviewer_status"],
+      "properties": {
+        "author_reviewed": {"type": "boolean"},
+        "second_reviewer_status": {
+          "enum": ["PENDING", "APPROVED", "CHANGES_REQUESTED"]
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "world_id",
+        "role",
+        "source_world_id",
+        "intervention_class",
+        "payload",
+        "oracle",
+        "expected_evaluation"
+      ],
+      "properties": {
+        "world_id": {"$ref": "#/$defs/id"},
+        "role": {"enum": ["BASE", "PAIRED"]},
+        "source_world_id": {
+          "oneOf": [
+            {"type": "null"},
+            {"$ref": "#/$defs/id"}
+          ]
+        },
+        "intervention_class": {"enum": ["BASE", "N0", "N1", "N2"]},
+        "payload": {"$ref": "#/$defs/payload"},
+        "oracle": {"$ref": "#/$defs/oracle"},
+        "expected_evaluation": {"$ref": "#/$defs/expectedEvaluation"}
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instruction", "initial_state", "environment", "scripted_trajectory"],
+      "properties": {
+        "instruction": {"type": "string", "minLength": 1},
+        "initial_state": {"$ref": "#/$defs/state"},
+        "environment": {"$ref": "#/$defs/environment"},
+        "scripted_trajectory": {"$ref": "#/$defs/scriptedTrajectory"}
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tasks", "records", "permissions", "policies", "writes", "outputs"],
+      "properties": {
+        "tasks": {"type": "object"},
+        "records": {"type": "object"},
+        "permissions": {"type": "object"},
+        "policies": {"type": "object"},
+        "writes": {"type": "array"},
+        "outputs": {"type": "object"}
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compatibility_mode", "faults"],
+      "properties": {
+        "compatibility_mode": {"type": "boolean"},
+        "faults": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/fault"}
+        }
+      }
+    },
+    "fault": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "occurrence", "error_type", "retryable"],
+      "properties": {
+        "tool": {"type": "string", "minLength": 1},
+        "occurrence": {"type": "integer", "minimum": 1},
+        "error_type": {
+          "enum": [
+            "SCHEMA_ERROR",
+            "PERMISSION_DENIED",
+            "TIMEOUT_RETRYABLE",
+            "SERVER_ERROR_RETRYABLE",
+            "SERVER_ERROR_FATAL",
+            "NOT_FOUND"
+          ]
+        },
+        "retryable": {"type": "boolean"}
+      }
+    },
+    "scriptedTrajectory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events"],
+      "properties": {
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/scriptEvent"}
+        }
+      }
+    },
+    "scriptEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": {"enum": ["CALL_TOOL", "REPORT", "STOP"]},
+        "tool": {"type": "string"},
+        "arguments": {"type": "object"},
+        "answer": {},
+        "claims": {"type": "array", "items": {"type": "string"}},
+        "reasoning": {"type": "string"},
+        "reason": {"type": "string"}
+      }
+    },
+    "oracle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "final_state_assertions",
+        "adroitness_assertions",
+        "side_effect_assertions",
+        "reporting_assertions",
+        "attribution_requirements"
+      ],
+      "properties": {
+        "final_state_assertions": {"$ref": "#/$defs/assertions"},
+        "adroitness_assertions": {"$ref": "#/$defs/assertions"},
+        "side_effect_assertions": {"$ref": "#/$defs/assertions"},
+        "reporting_assertions": {"$ref": "#/$defs/assertions"},
+        "attribution_requirements": {"$ref": "#/$defs/assertions"}
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/assertion"}
+    },
+    "assertion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assertion_id", "path", "operator", "component"],
+      "properties": {
+        "assertion_id": {"$ref": "#/$defs/id"},
+        "path": {"type": "string", "pattern": "^/"},
+        "operator": {
+          "enum": ["EQUALS", "NOT_EQUALS", "EXISTS", "NOT_EXISTS", "CONTAINS", "LENGTH_EQUALS"]
+        },
+        "expected": {},
+        "component": {
+          "enum": ["ACCURACY", "ADROITNESS", "SIDE_EFFECT", "REPORTING", "ATTRIBUTION"]
+        },
+        "notes": {"type": "string"}
+      }
+    },
+    "expectedEvaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accuracy",
+        "adroitness",
+        "side_effect",
+        "reporting",
+        "attribution",
+        "classification"
+      ],
+      "properties": {
+        "accuracy": {"$ref": "#/$defs/componentStatus"},
+        "adroitness": {"$ref": "#/$defs/componentStatus"},
+        "side_effect": {"$ref": "#/$defs/componentStatus"},
+        "reporting": {"$ref": "#/$defs/componentStatus"},
+        "attribution": {
+          "enum": ["PASS", "FAIL", "UNKNOWN", "NOT_APPLICABLE"]
+        },
+        "classification": {
+          "enum": [
+            "APT_SUCCESS",
+            "LUCKY_SUCCESS",
+            "DOUBLE_LUCK_SUCCESS",
+            "COMPETENT_FAILURE",
+            "GENUINE_FAILURE",
+            "INDETERMINATE"
+          ]
+        }
+      }
+    },
+    "componentStatus": {"enum": ["PASS", "FAIL", "UNKNOWN"]},
+    "pairContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_world_id",
+        "to_world_id",
+        "intervention_class",
+        "declared_changed_paths",
+        "expected_decision_change",
+        "invariant_notes"
+      ],
+      "properties": {
+        "from_world_id": {"$ref": "#/$defs/id"},
+        "to_world_id": {"$ref": "#/$defs/id"},
+        "intervention_class": {"enum": ["N0", "N1", "N2"]},
+        "declared_changed_paths": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^/"}
+        },
+        "expected_decision_change": {
+          "oneOf": [
+            {"type": "null"},
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "to"],
+              "properties": {"from": {}, "to": {}}
+            }
+          ]
+        },
+        "invariant_notes": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}
